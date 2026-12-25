@@ -12,7 +12,7 @@ Planning knowledge for the team (seasons, budget bands, how to copy a plan into 
 ```bash
 GEMINI_API_KEY=your-key
 # optional
-GEMINI_MODEL=gemini-2.0-flash
+GEMINI_MODEL=gemini-3.1-flash-lite
 ```
 
 3. Local: add to `.env`, restart `npm run server:dev`.
@@ -28,7 +28,7 @@ GEMINI_MODEL=gemini-2.0-flash
 Success chat payload:
 
 ```json
-{ "success": true, "data": { "reply": "...", "model": "gemini-2.0-flash" } }
+{ "success": true, "data": { "reply": "...", "model": "gemini-3.1-flash-lite" } }
 ```
 
 Without `GEMINI_API_KEY`, chat returns `503` / `GEMINI_NOT_CONFIGURED`. The UI still opens and shows setup guidance.
@@ -36,7 +36,7 @@ Without `GEMINI_API_KEY`, chat returns `503` / `GEMINI_NOT_CONFIGURED`. The UI s
 ## Notes
 
 - Chat history sent to Gemini is normalized so turns alternate and **start with `user`** (the welcome “Buddy” bubble is not sent as history).
-- If the preferred model is unavailable, the server tries `gemini-2.0-flash` → `gemini-1.5-flash` → `gemini-flash-latest`.
+- If the preferred model is unavailable, the server tries `gemini-3.1-flash-lite` → `gemini-flash-lite-latest` → `gemini-flash-latest`.
 - Failures now include Gemini’s error text in the message for easier debugging.
 
 ## Security
