@@ -14,6 +14,17 @@
   # SUPABASE_SERVICE_ROLE_KEY, is never written there and stays scanned.
   SECRETS_SCAN_OMIT_KEYS = "SUPABASE_URL,SUPABASE_PUBLIC_KEY"
 
+# Local only: used by "netlify dev", ignored by deploys.
+[dev]
+  # Naming the framework stops the SPA catch-all redirect from replacing main.js.
+  framework = "angular"
+  command = "npx ng serve --port 4300"
+  targetPort = 4300
+  port = 8888
+  # Intentionally not dist/: with a local build present, the CLI on Windows
+  # returns 404 for nested files such as /icons/*. ng serve serves all assets.
+  publish = ".netlify/dev-static"
+
 [functions]
   node_bundler = "esbuild"
   # Keep Express external (dynamic requires). Bundle server's zod@3 via esbuild

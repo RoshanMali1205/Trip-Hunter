@@ -129,8 +129,8 @@ export const chatWithAdvisor: RequestHandler = async (req, res, next) => {
       );
     }
 
-    const preferred = env.GEMINI_MODEL || 'gemini-2.0-flash';
-    const fallbacks = [preferred, 'gemini-2.0-flash', 'gemini-1.5-flash', 'gemini-flash-latest'].filter(
+    const preferred = env.GEMINI_MODEL || 'gemini-3.1-flash-lite';
+    const fallbacks = [preferred, 'gemini-3.1-flash-lite', 'gemini-flash-lite-latest', 'gemini-flash-latest'].filter(
       (m, i, arr) => arr.indexOf(m) === i,
     );
 

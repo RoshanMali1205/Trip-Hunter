@@ -30,7 +30,7 @@ const envSchema = z.object({
   EMAIL_API_KEY: z.string().min(1).optional(),
   /** Google AI Studio / Gemini API key — server only, never ship to the browser. */
   GEMINI_API_KEY: z.string().min(1).optional(),
-  /** Optional model override (default: gemini-2.0-flash). */
+  /** Optional model override (default: gemini-3.1-flash-lite). */
   GEMINI_MODEL: z.string().min(1).optional(),
   /**
    * When true (default in development), missing Supabase credentials fall back
