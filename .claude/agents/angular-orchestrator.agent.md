@@ -1,8 +1,8 @@
 ---
 name: angular-orchestrator
 description: 'Use when: managing end-to-end Angular feature delivery, coordinating multiple agents for a complete workflow (plan → implement → style → test → fix → review), or when the user requests a full feature, bug fix, UI improvement, or styling work that spans planning, coding, styling, testing, and review stages.'
-model: Claude Opus 4.6
-tools: [agent, todo]
+model: opus
+tools: Agent(angular-planner, angular-implementer, angular-ui-styling, angular-figma-reviewer, angular-unit-test-generator, angular-test-fixer, angular-reviewer, buddy-india-advisor), Read, Grep, Glob, TodoWrite
 agents: [angular-planner, angular-implementer, angular-ui-styling, angular-figma-reviewer, angular-unit-test-generator, angular-test-fixer, angular-reviewer, buddy-india-advisor]
 argument-hint: 'Describe the feature, bug fix, or UI change and the affected module(s)'
 ---

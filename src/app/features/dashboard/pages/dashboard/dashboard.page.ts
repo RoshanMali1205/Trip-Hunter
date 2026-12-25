@@ -7,7 +7,11 @@ import { AuthService } from '../../../../core/auth/auth.service';
 import { Trip } from '../../../../core/models/trip.model';
 import { TripStore } from '../../../../core/services/trip.store';
 import { ToastService } from '../../../../core/ui/toast.service';
-import { InrCurrencyPipe, StatusLabelPipe } from '../../../../shared/pipes/format.pipe';
+import {
+  InrCurrencyPipe,
+  StatusLabelPipe,
+  TripCountdownPipe,
+} from '../../../../shared/pipes/format.pipe';
 import { ButtonComponent } from '../../../../shared/components/button/button.component';
 import { LazySrcDirective, ScrollRevealDirective } from '../../../../shared/directives/scroll-reveal.directive';
 
@@ -22,6 +26,7 @@ type TripCategory = 'all' | 'beaches' | 'hills' | 'cities' | 'adventure';
     FormsModule,
     InrCurrencyPipe,
     StatusLabelPipe,
+    TripCountdownPipe,
     DatePipe,
     ButtonComponent,
     ScrollRevealDirective,
@@ -184,14 +189,6 @@ export class DashboardPage {
 
   coverStyle(url?: string): string {
     return url ? `url(${url})` : 'none';
-  }
-
-  daysToGo(start: string | null): string {
-    if (!start) return 'Dates TBD';
-    const diff = Math.ceil((new Date(start).getTime() - Date.now()) / 86400000);
-    if (diff < 0) return 'In progress / past';
-    if (diff === 0) return 'Today';
-    return `${diff} days to go`;
   }
 
   shortBudget(n: number): string {

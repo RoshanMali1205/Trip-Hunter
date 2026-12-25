@@ -1,8 +1,8 @@
 ---
 description: 'Use when: working on <feature name> — describe the routes, components, services, and concepts that should trigger this agent. Be specific so it activates only when relevant.'
-name: '<Feature Name> Agent'
-model: <e.g. Claude Opus 4.6>
-tools: [read, edit, search, execute, agent, todo]
+name: '<feature-name>'
+model: <opus | sonnet>
+tools: Read, Edit, Write, Grep, Glob, Bash, PowerShell, Agent, TodoWrite
 argument-hint: 'Describe the <feature> task — bug, new functionality, refactor, or test improvement'
 ---
 

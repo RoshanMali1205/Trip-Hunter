@@ -1,8 +1,8 @@
 ---
 name: angular-implementer
 description: 'Use when: implementing Angular features, creating or updating components, services, models, routing, forms, dialogs, tables, UI flows, TypeScript logic, API integration, or RxJS patterns.'
-model: Claude Opus 4.6
-tools: [read, edit, search, execute, figma, todo]
+model: sonnet
+tools: Read, Edit, Write, Grep, Glob, Bash, PowerShell, mcp__figma__*, mcp__plugin_design_figma__*, TodoWrite
 user-invocable: true
 argument-hint: 'Describe what to implement — component, service, dialog, form, or API integration'
 ---

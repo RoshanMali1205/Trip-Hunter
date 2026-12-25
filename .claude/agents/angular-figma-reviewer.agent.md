@@ -1,8 +1,8 @@
 ---
 name: angular-figma-reviewer
 description: 'Use when: comparing implemented UI against design mockups (Figma, Penpot, etc.), verifying pixel-level accuracy, checking design compliance for a user story, validating spacing/colors/typography/layout against mockups, or reviewing visual fidelity of Angular components against design specs.'
-model: Claude Opus 4.6
-tools: [read, search, figma, todo]
+model: sonnet
+tools: Read, Grep, Glob, mcp__figma__*, mcp__plugin_design_figma__*, TodoWrite
 user-invocable: true
 argument-hint: 'Provide the design URL or frame name and the component/module to compare'
 ---

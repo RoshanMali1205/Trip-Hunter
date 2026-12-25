@@ -1,8 +1,8 @@
 ---
 description: 'Use when: working on Buddy (Trip Hunter India trip advisor), Gemini persona/prompt, advisor API/UI, India itineraries, seasons, budget bands, or the Buddy playbook/skill.'
 name: buddy-india-advisor
-model: Claude Opus 4.6
-tools: [read, edit, search, execute, agent, todo]
+model: sonnet
+tools: Read, Edit, Write, Grep, Glob, Bash, PowerShell, Agent, TodoWrite
 argument-hint: 'Describe the Buddy / India advisor task — persona, UI, API, playbook, or itinerary help'
 ---
 

@@ -30,6 +30,39 @@ export class TripDatePipe implements PipeTransform {
   }
 }
 
+/** UTC-based day number for a calendar date, so DST shifts never change the difference. */
+function dayNumber(year: number, monthIndex: number, day: number): number {
+  return Date.UTC(year, monthIndex, day) / 86_400_000;
+}
+
+function parseDayNumber(value: string): number | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})/.exec(value);
+  if (!match) return null;
+  const [year, month, day] = match.slice(1).map(Number);
+  const result = dayNumber(year, month - 1, day);
+  // Reject dates that roll over, such as 2026-02-30.
+  const parsed = new Date(result * 86_400_000);
+  return parsed.getUTCMonth() === month - 1 && parsed.getUTCDate() === day ? result : null;
+}
+
+/**
+ * Calendar days from today (local time) until a trip's `YYYY-MM-DD` start date.
+ * Impure so an unchanged date is recalculated whenever the view is checked, e.g. after midnight.
+ */
+@Pipe({ name: 'tripCountdown', standalone: true, pure: false })
+export class TripCountdownPipe implements PipeTransform {
+  transform(start: string | null | undefined): string {
+    const startDay = start ? parseDayNumber(start) : null;
+    if (startDay === null) return 'Dates TBD';
+
+    const now = new Date();
+    const days = startDay - dayNumber(now.getFullYear(), now.getMonth(), now.getDate());
+    if (days < 0) return 'In progress / past';
+    if (days === 0) return 'Today';
+    return days === 1 ? '1 day to go' : `${days} days to go`;
+  }
+}
+
 @Pipe({ name: 'statusLabel', standalone: true })
 export class StatusLabelPipe implements PipeTransform {
   transform(status: string): string {
