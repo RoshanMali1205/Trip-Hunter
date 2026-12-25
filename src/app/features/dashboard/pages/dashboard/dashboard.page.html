@@ -178,7 +178,7 @@
           </p>
           <div class="trip-tile__foot">
             <strong>From {{ shortBudget(trip.estimatedBudget) }}</strong>
-            <em>{{ daysToGo(trip.startDate) }}</em>
+            <em>{{ trip.startDate | tripCountdown }}</em>
           </div>
         </div>
       </a>

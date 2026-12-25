@@ -6,7 +6,7 @@ import { map } from 'rxjs';
 import { MatIconModule } from '@angular/material/icon';
 import { AuthService } from '../../../../core/auth/auth.service';
 import { TripStore } from '../../../../core/services/trip.store';
-import { InrCurrencyPipe } from '../../../../shared/pipes/format.pipe';
+import { InrCurrencyPipe, TripCountdownPipe } from '../../../../shared/pipes/format.pipe';
 import { AvailabilityOption, Booking, DestinationOption, ItineraryDay, ItineraryItem, TripMember, TripTask } from '../../../../core/models/trip.model';
 import { ApiItineraryItem, ApiSettlement, CreateBookingType, ExpenseCategory, UpdateBookingPayload } from '../../../../core/services/trip-api.service';
 import { ButtonComponent } from '../../../../shared/components/button/button.component';
@@ -92,7 +92,14 @@ type AvailVote = 'available' | 'maybe' | 'not';
 @Component({
   selector: 'app-trip-overview',
   standalone: true,
-  imports: [MatIconModule, RouterLink, InrCurrencyPipe, FormsModule, ButtonComponent],
+  imports: [
+    MatIconModule,
+    RouterLink,
+    InrCurrencyPipe,
+    TripCountdownPipe,
+    FormsModule,
+    ButtonComponent,
+  ],
   template: `
     @if (trip(); as t) {
       <div class="layout">
@@ -253,8 +260,8 @@ type AvailVote = 'available' | 'maybe' | 'not';
         <aside class="side">
           <article class="th-panel countdown">
             <span class="label">Countdown</span>
-            <strong>{{ daysUntil() }} days</strong>
-            <p>until departure from {{ t.origin || 'origin' }}</p>
+            <strong>{{ t.startDate | tripCountdown }}</strong>
+            <p>Departure from {{ t.origin || 'origin' }}</p>
           </article>
           <nav class="th-panel links">
             <span class="label">Quick links</span>
@@ -461,9 +468,10 @@ type AvailVote = 'available' | 'maybe' | 'not';
       .countdown strong {
         display: block;
         font-family: var(--th-font-display);
-        font-size: 2.6rem;
-        line-height: 1.1;
+        font-size: 1.9rem;
+        line-height: 1.15;
         margin: 0.25rem 0;
+        text-wrap: balance;
       }
       .countdown p {
         margin: 0;
@@ -556,15 +564,6 @@ export class TripOverviewPage {
       }
     });
   }
-
-  readonly daysUntil = computed(() => {
-    const start = this.trip()?.startDate;
-    if (!start) return 0;
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const dep = new Date(`${start}T00:00:00`);
-    return Math.max(0, Math.ceil((dep.getTime() - today.getTime()) / 86400000));
-  });
 
   readonly nextActivity = computed(() => {
     const days = this.store.getItinerary(this.tripId());
