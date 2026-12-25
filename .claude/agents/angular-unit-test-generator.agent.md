@@ -1,15 +1,9 @@
 ---
 name: angular-unit-test-generator
 description: 'Generate missing Angular unit tests (Jasmine/Karma, Jest, or Vitest) for eligible TypeScript files without modifying production code or existing spec files'
-model: Claude Opus 4.6
+model: sonnet
 argument-hint: 'Specify the file or folder path to generate specs for'
-tools:
-  - read
-  - edit
-  - search
-  - execute
-  - agent
-  - todo
+tools: Read, Edit, Write, Grep, Glob, Bash, PowerShell, Agent, TodoWrite
 ---
 
 # Angular Unit Test Generator

@@ -1,8 +1,8 @@
 ---
 name: angular-ui-styling
 description: 'Use when: implementing or refining Angular HTML templates, styles, responsive layout fixes, spacing and alignment issues, table/card/dialog/form UI polish, visual consistency improvements, or any component-level styling work.'
-model: Claude Opus 4.6
-tools: [read, edit, search, figma, todo]
+model: sonnet
+tools: Read, Edit, Write, Grep, Glob, mcp__figma__*, mcp__plugin_design_figma__*, TodoWrite
 user-invocable: true
 argument-hint: 'Describe the UI/styling issue — layout, spacing, responsive, or visual polish'
 ---

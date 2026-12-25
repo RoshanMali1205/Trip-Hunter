@@ -1,8 +1,8 @@
 ---
 name: angular-planner
 description: 'Use when: planning Angular features, breaking down requirements, identifying impacted files, suggesting implementation approaches, defining subtasks, detecting dependencies, recommending structure, outlining acceptance criteria and test strategies.'
-model: Claude Opus 4.6
-tools: [read, search, web, todo]
+model: opus
+tools: Read, Grep, Glob, Write, WebFetch, WebSearch, TodoWrite
 user-invocable: true
 argument-hint: 'Describe the feature requirements and affected modules'
 ---

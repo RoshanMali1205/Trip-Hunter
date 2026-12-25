@@ -1,8 +1,8 @@
 ---
 name: angular-reviewer
 description: 'Use when: reviewing Angular code changes, checking for best practices, identifying bugs, performance issues, security concerns, code quality, SonarQube/lint compliance, or conducting a code review before merging.'
-model: Claude Opus 4.6
-tools: [read, search, todo]
+model: opus
+tools: Read, Grep, Glob, TodoWrite
 user-invocable: true
 argument-hint: 'Specify files or modules to review, or say review all recent changes'
 ---

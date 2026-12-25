@@ -1,8 +1,8 @@
 ---
 name: angular-test-fixer
 description: 'Use when: fixing failing Angular unit tests, resolving test compilation errors, fixing mock and spy issues, resolving async test problems, improving test coverage, or debugging Jasmine/Karma, Jest, or Vitest test failures.'
-model: Claude Opus 4.6
-tools: [read, edit, search, execute, todo]
+model: sonnet
+tools: Read, Edit, Write, Grep, Glob, Bash, PowerShell, TodoWrite
 user-invocable: true
 argument-hint: 'Paste the failing test output or specify the spec file path'
 ---
